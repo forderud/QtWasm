@@ -47,12 +47,8 @@ RUN cmake --install .
 # Build HDF5 for WASM
 COPY customtoolchainflags.cmake /
 WORKDIR /build
-RUN git clone --branch hdf5_1.14.6 https://github.com/HDFGroup/hdf5.git
+RUN git clone --branch 2.3.0 https://github.com/HDFGroup/hdf5.git
 WORKDIR /build/hdf5
-
-# Apply custom patch(es)
-COPY *.patch /build/hdf5/
-RUN git apply "0001-Only-clear-FE_INVALID-when-that-symbol-is-present-on.patch" # https://github.com/HDFGroup/hdf5/pull/4954
 
 #inject wasm specific flags in the projects
 RUN emcmake cmake -S . -B build-wasm -DCMAKE_INSTALL_PREFIX:PATH=/opt/wasm-deps \
