@@ -40,7 +40,7 @@ void startEngine(QObject* parent)
 int main(int argc, char *argv[])
 {
     printf("Dependencies:\n");
-    printf("* Emscripten version %u.%u.%u\n", __EMSCRIPTEN_major__, __EMSCRIPTEN_minor__, __EMSCRIPTEN_tiny__);
+    printf("* Emscripten version %u.%u.%u\n", __EMSCRIPTEN_MAJOR__, __EMSCRIPTEN_MINOR__, __EMSCRIPTEN_TINY__);
     printf("* Qt version %s\n", QT_VERSION_STR);
     printf("* Eigen version %u.%u.%u (SIMD: %s)\n", EIGEN_WORLD_VERSION, EIGEN_MAJOR_VERSION, EIGEN_MINOR_VERSION, Eigen::SimdInstructionSetsInUse());
     printf("* Boost version %u\n", BOOST_VERSION);
